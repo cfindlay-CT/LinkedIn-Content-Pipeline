@@ -1,0 +1,26 @@
+# Backend secrets
+backend/local.settings.json
+
+# Frontend secrets
+frontend/.env
+
+# Node
+frontend/node_modules
+frontend/dist
+frontend/dist-ssr
+
+# Python
+backend/.python_packages
+backend/__pycache__
+backend/*/__pycache__
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
