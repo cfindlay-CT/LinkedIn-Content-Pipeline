@@ -1,3 +1,6 @@
+# Azurite local storage emulator data
+.azurite/
+
 # Backend secrets
 backend/local.settings.json
 
@@ -10,6 +13,7 @@ frontend/dist
 frontend/dist-ssr
 
 # Python
+backend/.venv
 backend/.python_packages
 backend/__pycache__
 backend/*/__pycache__
