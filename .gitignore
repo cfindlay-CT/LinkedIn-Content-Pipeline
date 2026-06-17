@@ -8,7 +8,7 @@ backend/local.settings.json
 frontend/.env
 
 # Node
-frontend/node_modules
+node_modules/
 frontend/dist
 frontend/dist-ssr
 
@@ -28,3 +28,5 @@ backend/*/__pycache__
 *.njsproj
 *.sln
 *.sw?
+
+logo.png
