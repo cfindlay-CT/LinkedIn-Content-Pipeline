@@ -32,8 +32,9 @@ export default function Home() {
       const base = import.meta.env.VITE_API_BASE_URL || ''
       const res = await axios.post(`${base}/api/generate_draft`, { topic: activeTopic })
       navigate('/draft', { state: { draft: res.data.draft, topic: activeTopic } })
-    } catch {
-      setError('Failed to generate draft. Check that the backend is running.')
+    } catch (err) {
+      const detail = err.response?.data?.detail || err.response?.data?.error
+      setError(detail || 'Failed to generate draft. Check that the backend is running.')
     } finally {
       setLoading(false)
     }
@@ -52,7 +53,7 @@ export default function Home() {
             className={`text-left px-4 py-3 rounded-lg border text-sm transition-colors ${
               selectedTopic === topic && !customTopic
                 ? 'border-blue-500 bg-blue-500/10 text-white'
-                : 'border-gray-700 bg-gray-900 text-gray-300 hover:border-gray-500'
+                : 'border-gray-700 bg-gray-900 text-gray-300 hover:border-gray-500 hover:text-white'
             }`}
           >
             {topic}
@@ -71,14 +72,26 @@ export default function Home() {
         />
       </div>
 
-      {error && <p className="text-red-400 text-sm mb-4">{error}</p>}
+      {error && (
+        <p className="text-red-400 text-sm mb-4 bg-red-400/10 border border-red-400/20 rounded-lg px-4 py-3">
+          {error}
+        </p>
+      )}
 
       <button
         onClick={handleGenerate}
         disabled={!activeTopic || loading}
-        className="w-full py-3 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-40 disabled:cursor-not-allowed font-medium transition-colors"
+        className="w-full py-3 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-40 disabled:cursor-not-allowed font-medium transition-colors flex items-center justify-center gap-2"
       >
-        {loading ? 'Generating…' : 'Generate Post'}
+        {loading ? (
+          <>
+            <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24" fill="none">
+              <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/>
+              <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"/>
+            </svg>
+            Generating…
+          </>
+        ) : 'Generate Post'}
       </button>
     </div>
   )
